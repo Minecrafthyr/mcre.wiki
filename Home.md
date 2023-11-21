@@ -1,39 +1,55 @@
 # Minecraft Remade
 
-A large datapack that tweaks to vanilla loot_tables/recipes/tags and adds some functions/loot_tables/recipes.
+A 800+ files datapack that tweaks to vanilla and adds lots of features.
 
 - Author: Minecraft_hyr
-- Version: 0.1.2
+- Version: 0.1.4
 - Supported MC versions: 1.20.2
 
-### Dependencies
+## Dependencies
 
 Optional:
 
 - [JEI](https://modrinth.com/mod/jei)/[REI](https://modrinth.com/mod/rei)/[EMI](https://modrinth.com/mod/emi)
 
-### Feature List(803 files)
+Embedded:
 
-#### New(330 files)
+- [Di Library](https://modrinth.com/datapack/dilib)
 
-**functions**
+## Feature List (873 files)
 
-- Holding arrow and [ Sneak + Drop ] to throw arrow very short distance
+### New (392 files)
+
+#### functions
+
+**Open config menu by `/trigger menus`**
+
+- Throw arrow / tnt(unstable, else you need to hold flint_and_steel) very short distance by [ Sneak + Drop ]
 - spectral_arrow entity always glowing
 - Eating glow_berries gives you 10 seconds of glowing effect
+- Eating raw food gives you hunger effect (possible with poison), so be careful
 - warped_fungus_on_a_stick / carrot_on_a_stick drop 1 fishing_rod when destroyed
-- (Default disable)  
-  Chicken only lay eggs. Breeding (cooldown 1s) can boost the speed, drop egg item on hay block to hatch the egg (100s).
-- (Default disable)  
-  Mount ender_pearl when throw (You can dismount), ender_pearl disappear if no passenger
-- Smithing transform:
-  - obsidian + ghast_tear => crying_obsidian
-  - damaged_anvil + iron_block => chipped_anvil
-  - chipped_anvil + iron_block => anvil
-  - stone + stone => deepslate
-  - gravel + gravel => tuff
+- Ladder minecart (not really fast but really cheaply)
+- Add attack cooldown for slime and magma_cube
+- Rope ladders (Drop item and let it fall on block places ladder ignore support block)
 
-**recipes**
+<details><summary>Default disable</summary>
+
+- Chicken only lay eggs. Breeding (cooldown 1s) can boost the speed, drop egg item on hay block to hatch the egg (100s)
+- Mount ender_pearl when throw (You can dismount), ender_pearl disappear if no passenger
+- Farmland breaks when player sprinting
+- (Experimental)Crossbow can shot tnt, fire_charge(small_fireball), ender_pearl.  
+  You still need a arrow, it will return to your inventory.  
+  There're some small bugs that doesn't affect the functions.  
+  Better than [Crossbow Cartridges](https://modrinth.com/datapack/gm4-crossbow-cartridges), because I really fill items in crossbow, it doesn't.
+- Redstone clock: You can place redstone_block/redstone_torch in item_frame,  
+  it will sends out 0t redstone power (for some mechanical component, it won't working):  
+  redstone_block works every 2tick  
+  redstone_torch (on bottom of the block is not working) works every 16tick
+
+</details>
+
+#### recipes
 
 - You can blast some smelt recipe
 - You can smelting/blasting Raw Ore Block
@@ -43,10 +59,25 @@ Optional:
   - chest_boat => boat + chest (not preview-able)
   - ... minecart => minecart + ... (not preview-able)
   - tnt + tripwire_hook => unstable tnt (not preview-able)
+- Smithing transform:
+  - obsidian + ghast_tear => crying_obsidian
+  - damaged_anvil + iron_block => chipped_anvil
+  - chipped_anvil + iron_block => anvil
+  - stone + stone => deepslate
+  - gravel + gravel => tuff
+  - cobblestone + ender_pearl => end_stone
+  - weeping_vines + ender_pearl => twisting_vines
+  - crimson_fungus + ender_pearl => warped_fungus
+  - crimson_roots + ender_pearl => warped_roots
+  - vine + nether_wart => weeping_vines
+  - amethyst_shard + sculk => echo_shard
+  - sweet_berries + glowstone_dust => glow_berries
+  - ink_sac + glowstone_dust => glow_ink_sac
+  - brown_mushroom + fermented_spider_eye => red_mushroom
 
 <details>
 
-**recipes**
+#### recipes
 
 - Crafting shaped
   - golden_apple + gold_block \*8 => enchanted golden apple
@@ -63,7 +94,7 @@ Optional:
   - cauldron / compass / iron_horse_armor => iron_ingot
   - prismarine_shard => prismarine_crystals + 0.25 exp
   - nether_wart => red_dye
-  - tuff => stone + 0.1 exp
+  - granite => netherrack + 0.1 exp
 - Smelting 200t / Blasting 100t / Campfire_cooking 600t:
   - #saplings => dead_bush
   - rotten_flesh => rabbit_hide + 1.0 exp
@@ -106,23 +137,13 @@ Optional:
   - dirt + hanging_roots => rooted_dirt
   - paper + piglin_head => piglin_banner_pattern
   - netherrack + warped_root => warped_nylium
-  - cobblestone + ender_pearl => end_stone
-  - weeping_vines + ender_pearl => twisting_vines
-  - crimson_fungus + ender_pearl => warped_fungus
-  - crimson_roots + ender_pearl => warped_roots
-  - vine + nether_wart => weeping_vines
   - iron_nugget + echo_shard => disc_fragment_5
-  - amethyst_shard + sculk => echo_shard
-  - chorus_fruit => ender_pearl
-  - sweet_berries + glowstone_dust => glow_berries
-  - ink_sac + glowstone_dust => glow_ink_sac
   - tall_grass => grass \*2
   - large_fern => fern \*2
   - melon => melon_slice \*8
   - redstone => red_dye
   - popped_chorus_fruit => purple_dye
   - leather => rabbit_hide \*4
-  - brown_mushroom + fermented_spider_eye => red_mushroom
   - snow_block => snowball \*8
   - snow \*8 => snow_block
   - dead_bush => stick
@@ -130,12 +151,13 @@ Optional:
   - vine/weeping_vines/twisting_vines => string
   - #wool => string \*9
   - beetroot => sugar
+  - chorus_fruit => ender_pearl
 
 </details>
 
-#### Modifications (473 files)
+### Modifications (481 files)
 
-**recipes**
+#### recipes
 
 - logs can craft only 1 planks
 - planks + leather => crafting_table
@@ -145,7 +167,7 @@ Optional:
 - stick =smelting 200t / blasting 100t / campfire_cooking 600t> torch
 - 4\* red_dye + 2\* paper + 3\* gunpowder =crafting_shaped> tnt
 
-**loot_tables**
+#### loot_tables
 
 - Leaves drops:
   - stick ——2 weight
@@ -157,18 +179,25 @@ Optional:
 - Ores drops with Cobblestone(Cobbled Deepslate)
 - ancient_debris drops netherite_scarp
 - (tall)grass/(large)fern drops 4 types of seed
-- gravel drops iron_nugget/clay/flint/gold_nugget
+- Add special loot for sand-like blocks and gravel
 
-**tags**
+#### tags
+
+Items:
 
 - stone_tool_materials: flint
+
+Blocks:
+
 - climbable: chain
+- infiniburn_overworld: magma_block (replaced)
+- infiniburn_nether: netherrack, #infiniburn_overworld (replaced)
 
 <details>
 
-**recipes**
+#### recipes
 
-- Smithing transform:
+- Smithing transform
   - ice + ice => packed_ice
   - packed_ice + packed_ice => blue_ice
   - sand + sand => sandstone
@@ -176,29 +205,31 @@ Optional:
   - stone + quartz => diorite
   - diorite + quartz => granite
 - clay / bricks-like block require 8 ingredients as ingredient / to un-craft / drop 8 ingredients
-- banner only need 1 wool as ingredient
-- Better recipe
-  - shapeless cake
-  - redstone block**s**
-  - conduit
+- Crafting shaped
+  - wool + stick => banner
+  - heart_of_the_sea + nautilus_shell => conduit
+  - obsidian \*3 + book + redstone_block + diamond \*2 => enchanting_table
+  - amethyst_shard \*4 + ender_eye + glass \*3 + ghast_tear => end_crystal
+  - slab \*5(raft ——3) + wooden_shovel \*2 as boat
+  - iron_ingot \*5 => hopper
+  - string \*5 => lead
+- Better redstone block**s** recipes
+- Crafting shapeless
   - shapeless rail
-  - shapeless ladder
-  - shapeless stone variant conversion
+  - stone variant conversion
+  - stick \*6 => ladder
+  - milk_bucket + sweet_berries + sugar + bread + egg => cake
+  - iron_ingot, iron_nugget \*3, planks \*3 => shield
+  - arrow + glowstone_dust => spectral_arrow
+  - skeleton_skull/wither_skeleton_skull => skull_banner_pattern
+  - blocks need 1 dye to dye
+  - bone/nautilus_shell => bone_meal
 - dried_kelp cooking time is 50% of vanilla
-- enchanting_table need a redstone_block as ingredient
-- amethyst_shard \*4 + ender_eye + glass \*3 + ghast_tear => end_crystal
-- slab \*5(raft ——3) + wooden_shovel \*2 as boat
 - Tweaked smelting/blasting raw resource experience
-- hopper doesn't need chest as ingredient
-- lead doesn't need slime_ball as ingredient
-- spectral_arrow only need 1 glowstone_dust as ingredient
-- shield needs iron_ingot, 3 iron_nugget, 3 planks as ingredient
-- blocks need 1 dye to dye
-- glass_pane need use stonecutter to cut
-- glass =~~crafting_shaped~~stonecutting> glass_pane \*8
-- skull_banner_pattern allow skeleton_skull as ingredient
+- Stonecutting
+  - glass => glass_pane \*8
 
-**loot_tables**
+#### loot_tables
 
 - Little tweaks to archaeology
 - Full bee_nest/beehive drop honeycomb
@@ -212,14 +243,21 @@ Optional:
 - snow_golem drops carved_pumpkin when it's equipping.
 - Some mobs drops smithing_template
 - player drop player_head when killed by player (Unfixed feature)
+- twisting_vine & weeping_vine always drop itself
+- Decayed mangrove_leaves won't drop anything for saving performance
 
-**tags**
+#### tags
+
+Items:
+
+- axolotl_tempt_items: tropical_fish
+- stone_crafting_materials: basalt
+
+Blocks:
 
 - beacon_base_blocks: (waxed) copper_block
 - dampens_vibrations: #beds
 - enderman_holdable: suspicious(gravel/sand), cobweb, soul(sand/soil), snow
-- infiniburn_overworld: magma_block (replaced)
-- infiniburn_nether: netherrack, #infiniburn_overworld (replaced)
 - needs_stone_tool: iron-style blocks, gold-style blocks, deepslate-style blocks, copper-style blocks (replaced)
 - needs_iron_tool: diamond_block, emerald_block, (crying)obsidian, respawn_anchor, amethyst_block, budding_amethyst (replaced)
 - needs_diamond_tool: netherite_block, ancient_debris (replaced)
@@ -234,23 +272,18 @@ Optional:
 - mineable/pickaxe: beacon, reinforced_deepslate, (stained/)glass(pane)(tinted_glass), glowstone, sea_lantern, redstone_lamp, froglights
 - mineable/shovel: powder_snow
 
-- axolotl_tempt_items: tropical_fish
-- stone_crafting_materials: basalt
-
 </details>
 
-#### Disables
+### Disables
 
-- You can not smelting/blasting Ores (With Stone)
+- Ores smelting/blasting (With Stone)
 - Line crafts White wool
 - mossy_cobblestone_from_vine and mossy_stone_bricks_from_vine
 - Map extending on crafting_table
 - stick_from_bamboo_item recipe
 - rabbit_stew_from_red_mushroom recipe
 
-
-### Inspirations (Ideas from)
-
+## Inspirations (Ideas from)
 
 - [Raw Ores Processing](https://modrinth.com/datapack/raw-ores-processing)
 - [Blasting Plus](https://modrinth.com/datapack/blasting-plus)
@@ -264,7 +297,7 @@ Optional:
 - [Pickaxe Effective Reinforced Deepslate [PurpurPack]](https://modrinth.com/datapack/purpurpacks-pickaxe-effective-reinforced-deepslate)
 - [True Survival](https://modrinth.com/datapack/true-survival)
 - [Silktouchless Ender Chests](https://modrinth.com/datapack/silktouchless-ender-chests)
+- [Crossbow Cartridges](https://modrinth.com/datapack/gm4-crossbow-cartridges)
+- [Vertical Rails](https://modrinth.com/datapack/gm4-vertical-rails)
+- [Rope Ladders](https://modrinth.com/datapack/gm4-rope-ladders)
 - (And packs I forgot)
-
-
-_This description is actually incomplete. May have some errors._
